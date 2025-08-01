@@ -1,0 +1,54 @@
+.valueContainer {
+  border-radius: 1em;
+  background: #f9f9f9;
+  padding: 1em 1em 0 1em;
+
+  .leftSide {
+    border-right: 2px solid #aaaaaa;
+  }
+
+  .rightSide {
+    .amountField {
+      margin-left: auto;
+      text-align: right;
+      color: #aaa;
+    }
+  }
+}
+
+.inputHelper {
+  font-size: 0.875em;
+  color: #aaa;
+}
+
+body[class*="darkTheme"] {
+  .makeOfferForm {
+    .valueContainer {
+      background: #111;
+
+      svg {
+        fill: #fff;
+      }
+    }
+  }
+
+  .inputHelper {
+    color: #aaa;
+  }
+}
+
+.progress-low {
+  span {
+    background-color: #e52659 !important;
+  }
+}
+.progress-medium {
+  span {
+    background-color: #d0850d !important;
+  }
+}
+.progress-high {
+  span {
+    background-color: #1b9385 !important;
+  }
+}

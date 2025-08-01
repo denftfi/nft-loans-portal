@@ -1,0 +1,102 @@
+.dialogContainer {
+    div[class*=Backdrop] {
+        backdrop-filter: blur(5px);
+    }
+    div[class*=Paper-root] {
+        width: 100%;
+        margin: 0;
+        background: #F0F0F0;
+    }
+}
+.valueContainer {
+    border-radius: 1em;
+    background: #f9f9f9;
+    padding: 1em;
+
+    .leftSide {
+        border-right: 2px solid #aaaaaa;
+        width: 25%;
+    }
+    .rightSide {
+        padding-left: 1em;
+        width:75%;
+        .amountField {
+            margin-left:auto;
+            text-align:right;
+            align-self:center;
+            justify-content:flex-end;
+            color:#aaa;
+        }
+    }
+
+}
+.inputHelper {
+    font-size:0.875em;
+    color:#aaa;
+}
+body[class*=darkTheme] {
+    .dialogContainer {
+        div[class*=Paper-root] {
+            background:#131619;
+            svg {
+                fill:#fff;
+            }
+        }
+    }
+    .makeOfferForm {
+        .valueContainer {
+            background:#111;
+            svg {
+                fill: #fff;
+            }
+        }
+    }
+    .inputHelper {
+        color:#aaa;
+    }
+}
+
+.borderless::before,
+.borderless::after {
+    border-bottom: none !important;
+}
+.dateInput {
+    input {
+        cursor: pointer;
+        padding: 0 !important;
+    }
+    fieldset {
+        border: none;
+    }
+}
+.timeInput {
+    input {
+        cursor: pointer;
+        padding: 0 !important;
+        text-align: right;
+    }
+    fieldset {
+        border: none;
+    }
+}
+
+@media (min-width: 550px) {
+    .dialogContainer  {
+        div[class*=Paper-root] {
+            padding-left: 50px;
+            padding-right: 50px;
+        }
+    }
+}
+@media (max-width: 550px) {   
+    .dialogContainer  {
+        div[class*=Paper-root] {
+            padding-left: 10px;
+            padding-right: 10px;
+        }
+    }
+}
+
+button[class*=penIconButton] {
+    display: none;
+}

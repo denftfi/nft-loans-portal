@@ -1,0 +1,205 @@
+import { JsonRpcProvider } from "@ethersproject/providers";
+import { NetworkId } from "../networks";
+import { Investment } from "../lib/investment";
+import { Bond } from "../lib/bond";
+import { AssetToken } from "../helpers/asset-tokens";
+import { BigNumber } from "ethers";
+
+export interface IJsonRPCError {
+  readonly message: string;
+  readonly code: number;
+}
+
+export interface IBaseAsyncThunk {
+  readonly networkId: NetworkId;
+}
+
+export interface IInteractiveAsyncThunk {
+  readonly provider: JsonRpcProvider;
+}
+
+export interface IChangeApprovalAsyncThunk
+  extends IBaseAsyncThunk,
+    IInteractiveAsyncThunk {
+  readonly token: string;
+  readonly address: string;
+}
+
+export interface IActionAsyncThunk extends IBaseAsyncThunk, IInteractiveAsyncThunk {
+  readonly action: string;
+  readonly address: string;
+}
+
+export interface IValueAsyncThunk extends IBaseAsyncThunk {
+  readonly value: string;
+  readonly address: string;
+}
+
+export interface IActionValueAsyncThunk extends IValueAsyncThunk, IInteractiveAsyncThunk {
+  readonly action: string;
+}
+
+export interface IBaseAddressAsyncThunk extends IBaseAsyncThunk {
+  readonly address: string;
+}
+
+// Account Slice
+
+export interface ICalcUserBondDetailsAsyncThunk
+  extends IBaseAddressAsyncThunk,
+    IBaseBondAsyncThunk {}
+export interface ICalcAllUserBondDetailsAsyncThunk
+  extends IBaseAddressAsyncThunk,
+    IBaseAllBondsAsyncThunk {}
+
+// Bond Slice
+
+export interface IBaseBondAsyncThunk extends IBaseAsyncThunk {
+  readonly bond: Bond;
+}
+
+// Xfhm Slice
+
+export interface IXfhmChangeApprovalAsyncThunk
+  extends IBaseAddressAsyncThunk,
+    IInteractiveAsyncThunk {
+  readonly address: string;
+  readonly token: string;
+}
+
+export interface IXfhmClaimAsyncThunk
+  extends IBaseAddressAsyncThunk,
+    IInteractiveAsyncThunk {
+  readonly address: string;
+}
+
+export interface IXfhmActionValueAsyncThunk
+  extends IBaseAddressAsyncThunk,
+    IInteractiveAsyncThunk {
+  readonly value: string;
+  readonly action: string;
+}
+
+export interface IXfhmValueAsyncThunk
+  extends IBaseAddressAsyncThunk,
+    IInteractiveAsyncThunk {
+  readonly value: string;
+}
+
+export interface IXfhmAddLiquidityAsyncThunk
+  extends IBaseAddressAsyncThunk,
+    IInteractiveAsyncThunk {
+  readonly value: string;
+  readonly token: AssetToken;
+}
+
+export interface IApproveBondAsyncThunk
+  extends IBaseBondAsyncThunk,
+    IInteractiveAsyncThunk {
+  readonly address: string;
+}
+
+export interface ICalcBondDetailsAsyncThunk extends IBaseBondAsyncThunk {
+  readonly value: string;
+}
+
+export interface ICalcInvestmentDetailsAsyncThunk {
+  readonly investment: Investment;
+}
+
+export interface ICalcTokenPriceAsyncThunk {
+  readonly investment: Investment;
+}
+
+export interface IBaseAllBondsAsyncThunk {
+  readonly allBonds: Bond[];
+}
+
+export interface IBondAssetAsyncThunk
+  extends IBaseBondAsyncThunk,
+    IValueAsyncThunk,
+    IInteractiveAsyncThunk {
+  readonly slippage: number;
+}
+
+export interface IRedeemBondAsyncThunk
+  extends IBaseBondAsyncThunk,
+    IInteractiveAsyncThunk {
+  readonly address: string;
+  readonly autostake: boolean;
+}
+
+export interface IRedeemSingleSidedBondAsyncThunk
+  extends IBaseBondAsyncThunk,
+    IInteractiveAsyncThunk {
+  readonly address: string;
+  readonly value: string;
+}
+
+export interface IRedeemAllBondsAsyncThunk
+  extends IBaseAsyncThunk,
+    IInteractiveAsyncThunk {
+  readonly bonds: Bond[];
+  readonly address: string;
+  readonly autostake: boolean;
+}
+
+export interface ICancelBondAsyncThunk extends IBaseAsyncThunk, IInteractiveAsyncThunk {
+  readonly bond: Bond;
+  readonly index: number;
+  readonly address: string;
+}
+
+export interface IWrapDetails extends IBaseAsyncThunk {
+  isWrap: boolean;
+  value: string;
+}
+
+// wallet
+export type AssetLocAsyncThunk = {
+  networkId: number;
+  provider: JsonRpcProvider;
+  walletAddress: string;
+  assetAddress: string;
+  tokenId: string;
+  contractAddress?: string;
+};
+
+export type AssetAddressAsyncThunk = {
+  assetAddress: string;
+};
+
+export type InteractiveErc20AsyncThunk = AssetAddressAsyncThunk &
+  IBaseAsyncThunk &
+  IInteractiveAsyncThunk;
+
+export type InteractiveWalletErc20AsyncThunk = {
+  walletAddress: string;
+  lendingContractAddress?: string;
+} & InteractiveErc20AsyncThunk;
+
+export type Erc20AllowanceAsyncThunk = {
+  amount: BigNumber;
+  lendingContractAddress?: string;
+} & InteractiveWalletErc20AsyncThunk;
+
+export interface IInstantLiquidityAddLiquidityAsyncThunk
+  extends IBaseAsyncThunk,
+    IInteractiveAsyncThunk {
+  readonly pid: string;
+  readonly amount: string;
+}
+
+export interface IInstantLiquidityRemoveLiquidityAsyncThunk
+  extends IBaseAsyncThunk,
+    IInteractiveAsyncThunk {
+  readonly pid: string;
+  readonly amount: string;
+}
+
+export interface IInstantLiquidityBidAsyncThunk
+  extends IBaseAsyncThunk,
+    IInteractiveAsyncThunk {
+  readonly id: string;
+  readonly amount: string;
+}

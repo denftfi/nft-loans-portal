@@ -1,0 +1,59 @@
+.rentalWalletPageContainer {
+  padding-top: 3em;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  h1 {
+    font-weight: 400;
+    text-align: center;
+  }
+  > div {
+    display: flex;
+  }
+}
+
+.connectionStatus {
+  justify-content: center;
+  align-items: center;
+  padding-left: auto;
+  padding-right: auto;
+  > div {
+    display: flex;
+    align-items: center;
+    padding: 5px 10px;
+    margin-left: 20px;
+    border-radius: 12px;
+  }
+}
+
+.connected {
+  color: #1b9385;
+  background: rgba(27, 147, 133, 0.1);
+  .connectionIcon {
+    background-color: #1b9385;
+  }
+}
+
+.disconnected {
+  color: #f42424;
+  background: rgba(230, 49, 91, 0.1);
+  .connectionIcon {
+    background-color: #f42424;
+  }
+}
+
+.connectionIcon {
+  width: 10px;
+  height: 10px;
+  margin-right: 10px;
+  border: none;
+  border-radius: 100%;
+}
+
+.rentalWalletAddress > input {
+  width: 100%;
+  padding: 2em;
+  border-radius: 1em;
+  border-color: rgba(126, 154, 169, 0.1);
+  font-size: 20px;
+}
